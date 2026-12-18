@@ -86,9 +86,9 @@ graph LR
     SILVER -->|Agregación y Métricas de Negocio| GOLD
 ```
 
-* **🥉 Capa Bronce (Raw):** Preserva las fuentes en bruto tal como fueron recibidas (`data/raw/*.csv`, respuestas REST originales) y almacena registros anómalos en [`rejected_records`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql#L137) con formato `JSONB` original para auditoría forense sin pérdida de información.
+* **🥉 Capa Bronce (Raw):** Preserva las fuentes en bruto tal como fueron recibidas (`data/raw/*.csv`, respuestas REST originales) y almacena registros anómalos en [`rejected_records`](dwh_init/01_init_dwh.sql#L137) con formato `JSONB` original para auditoría forense sin pérdida de información.
 * **🥈 Capa Plata (Cleaned & Conformed):** Aplica validación estricta de calidad, deduplicación por clave natural compuesta priorizando `data.csv`, enriquecimiento con el catálogo FastAPI, estandarización de divisas a USD con Frankfurter API y estructuración en dimensiones conformadas y hechos atómicos segregados (`fact_sales` y `fact_returns`).
-* **🥇 Capa Oro (Business / Analytics-Ready):** Almacena las tablas agregadas de alto rendimiento como [`fact_daily_product_revenue`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql#L112) (revenue neto diario por SKU) y expone la capa de consumo analítico ([`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql) y [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb)) con respuestas sub-segundo para la gerencia.
+* **🥇 Capa Oro (Business / Analytics-Ready):** Almacena las tablas agregadas de alto rendimiento como [`fact_daily_product_revenue`](dwh_init/01_init_dwh.sql#L112) (revenue neto diario por SKU) y expone la capa de consumo analítico ([`sql/queries_negocio.sql`](sql/queries_negocio.sql) y [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb)) con respuestas sub-segundo para la gerencia.
 
 ### 1.2 Diagrama Entidad-Relación del Data Warehouse (Modelo Dimensional en Estrella de Kimball)
 
@@ -178,8 +178,8 @@ erDiagram
 
 > 📌 **Modelo en dbdiagram.io:**
 > * 🌐 **Visualización Interactiva Pública (Web):** [DataMart S.A.S. — Data Warehouse & Analytics Data Model](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467)
-> * 📄 **Archivo Fuente DBML:** [`docs/diagrama_modelo_datos.dbml`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/diagrama_modelo_datos.dbml)
-> * 📑 **Detalle en Decisiones Técnicas:** [Sección 5 de DECISIONES.md](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/DECISIONES.md#5-diagrama-del-modelo-de-datos-dbdiagramio)
+> * 📄 **Archivo Fuente DBML:** [`docs/diagrama_modelo_datos.dbml`](docs/diagrama_modelo_datos.dbml)
+> * 📑 **Detalle en Decisiones Técnicas:** [Sección 5 de DECISIONES.md](DECISIONES.md#5-diagrama-del-modelo-de-datos-dbdiagramio)
 
 ---
 
@@ -348,7 +348,7 @@ UNION ALL SELECT 'rejected_records', count(*) FROM rejected_records;
 > * `rejected_records`: **5,034 filas auditadas**
 
 ### 7.2 Ejecutar las 7 Consultas de Negocio (Sección 7)
-El archivo [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql) contiene las consultas que resuelven formalmente cada una de las 7 preguntas del enunciado:
+El archivo [`sql/queries_negocio.sql`](sql/queries_negocio.sql) contiene las consultas que resuelven formalmente cada una de las 7 preguntas del enunciado:
 
 ```bash
 # En Windows PowerShell:
@@ -360,7 +360,7 @@ docker exec -i datamart_postgres_dwh psql -U dwh_user -d datamart_dwh < sql/quer
 
 ### 7.3 Exploración Interactiva en Cuaderno Jupyter
 Para una experiencia visual interactiva donde todos los cálculos, conclusiones y porcentajes son calculados dinámicamente por código Python:
-* Abre el archivo [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb) directamente en VS Code o JupyterLab.
+* Abre el archivo [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb) directamente en VS Code o JupyterLab.
 * Contiene tablas tabuladas en HTML y métricas calculadas en tiempo real a partir del Data Warehouse.
 
 ---
@@ -401,13 +401,13 @@ src/
 
 ## 9. Documentos de Entrega y Referencias Técnicas
 
-1. **Documento Consolidado de Decisiones Técnicas:** [`DECISIONES.md`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/DECISIONES.md) (Justificación DWH, resolución de ambigüedades y garantía de idempotencia).
-2. **Diagrama Interactivo en dbdiagram.io:** [Visualización Pública Web](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467) | [Archivo Fuente DBML](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/diagrama_modelo_datos.dbml).
-3. **Exploración de Datos (EDA):** [`docs/EXPLORACION_DATOS.md`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/EXPLORACION_DATOS.md).
-4. **Registro de Decisiones de Arquitectura (14 ADRs):** [`docs/adr/`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/adr/README.md).
-5. **Consultas SQL de Negocio:** [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql).
-6. **Cuaderno Analítico Interactivo:** [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb).
-7. **DDL del Data Warehouse:** [`dwh_init/01_init_dwh.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql).
+1. **Documento Consolidado de Decisiones Técnicas:** [`DECISIONES.md`](DECISIONES.md) (Justificación DWH, resolución de ambigüedades y garantía de idempotencia).
+2. **Diagrama Interactivo en dbdiagram.io:** [Visualización Pública Web](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467) | [Archivo Fuente DBML](docs/diagrama_modelo_datos.dbml).
+3. **Exploración de Datos (EDA):** [`docs/EXPLORACION_DATOS.md`](docs/EXPLORACION_DATOS.md).
+4. **Registro de Decisiones de Arquitectura (14 ADRs):** [`docs/adr/`](docs/adr/README.md).
+5. **Consultas SQL de Negocio:** [`sql/queries_negocio.sql`](sql/queries_negocio.sql).
+6. **Cuaderno Analítico Interactivo:** [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb).
+7. **DDL del Data Warehouse:** [`dwh_init/01_init_dwh.sql`](dwh_init/01_init_dwh.sql).
 
 ---
 
@@ -422,5 +422,5 @@ Como evidencia del funcionamiento integral del sistema y cumplimiento de la rúb
 2. **Microservicio FastAPI:** Verificación de los endpoints `/health` y `/products` en `http://localhost:8000/docs`.
 3. **Apache Airflow:** Interfaz en `http://localhost:8080`, revisión de la conexión `postgres_dwh_conn` y variables operativas (`FRANKFURTER_API_URL`, `RAW_DATA_PATH`, etc.).
 4. **Ejecución y Monitoreo del DAG:** Disparo del DAG `datamart_etl_daily_pipeline` y ejecución exitosa de sus 4 tareas (`success`).
-5. **Data Warehouse en PostgreSQL:** Validación de filas en puerto `5433`, ejecución de [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql) y cuaderno interactivo [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb).
+5. **Data Warehouse en PostgreSQL:** Validación de filas en puerto `5433`, ejecución de [`sql/queries_negocio.sql`](sql/queries_negocio.sql) y cuaderno interactivo [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb).
 6. **Modelo de Datos:** Visualización interactiva en [dbdiagram.io](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467).

@@ -86,9 +86,9 @@ graph LR
     SILVER -->|Aggregation & Business Metrics| GOLD
 ```
 
-* **🥉 Bronze Layer (Raw):** Preserves raw source datasets as received (`data/raw/*.csv`, raw JSON API responses) and stores anomalous records in [`rejected_records`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql#L137) in raw `JSONB` format for forensic data audit without data loss.
+* **🥉 Bronze Layer (Raw):** Preserves raw source datasets as received (`data/raw/*.csv`, raw JSON API responses) and stores anomalous records in [`rejected_records`](dwh_init/01_init_dwh.sql#L137) in raw `JSONB` format for forensic data audit without data loss.
 * **🥈 Silver Layer (Cleaned & Conformed):** Enforces strict quality validation, composite natural key deduplication prioritizing `data.csv`, category enrichment via FastAPI, currency standardization to USD with Frankfurter API, and atomic segregation into conformed dimensions and fact tables (`fact_sales` and `fact_returns`).
-* **🥇 Gold Layer (Business / Analytics-Ready):** Stores high-performance aggregated tables such as [`fact_daily_product_revenue`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql#L112) (daily net revenue per SKU) and exposes the consumption layer ([`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql) and [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb)) with sub-second response times for executive reporting.
+* **🥇 Gold Layer (Business / Analytics-Ready):** Stores high-performance aggregated tables such as [`fact_daily_product_revenue`](dwh_init/01_init_dwh.sql#L112) (daily net revenue per SKU) and exposes the consumption layer ([`sql/queries_negocio.sql`](sql/queries_negocio.sql) and [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb)) with sub-second response times for executive reporting.
 
 ### 1.2 Data Warehouse Entity-Relationship Diagram (Kimball Star Schema)
 
@@ -178,8 +178,8 @@ erDiagram
 
 > 📌 **Data Model on dbdiagram.io:**
 > * 🌐 **Public Interactive Visualization (Web):** [DataMart S.A.S. — Data Warehouse & Analytics Data Model](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467)
-> * 📄 **DBML Source Code File:** [`docs/diagrama_modelo_datos.dbml`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/diagrama_modelo_datos.dbml)
-> * 📑 **Technical Decisions Reference:** [Section 5 in DECISIONS.md](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/DECISIONS.md#5-data-model-diagram-dbdiagramio)
+> * 📄 **DBML Source Code File:** [`docs/diagrama_modelo_datos.dbml`](docs/diagrama_modelo_datos.dbml)
+> * 📑 **Technical Decisions Reference:** [Section 5 in DECISIONS.md](DECISIONS.md#5-data-model-diagram-dbdiagramio)
 
 ---
 
@@ -348,7 +348,7 @@ UNION ALL SELECT 'rejected_records', count(*) FROM rejected_records;
 > * `rejected_records`: **5,034 audited rows**
 
 ### 7.2 Execute the 7 Business Queries (Section 7)
-The SQL file [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql) formally answers each of the 7 business evaluation questions:
+The SQL file [`sql/queries_negocio.sql`](sql/queries_negocio.sql) formally answers each of the 7 business evaluation questions:
 
 ```bash
 # In Windows PowerShell:
@@ -360,7 +360,7 @@ docker exec -i datamart_postgres_dwh psql -U dwh_user -d datamart_dwh < sql/quer
 
 ### 7.3 Interactive Exploration via Jupyter Notebook
 For a visual, interactive experience where all calculations, percentages, and conclusions are generated dynamically via Python code:
-* Open [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb) directly in VS Code or JupyterLab.
+* Open [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb) directly in VS Code or JupyterLab.
 * Features formatted HTML tables and real-time analytical metrics derived directly from the Data Warehouse.
 
 ---
@@ -401,13 +401,13 @@ src/
 
 ## 9. Delivery Deliverables & Technical References
 
-1. **Consolidated Technical Decisions Document:** [`DECISIONS.md`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/DECISIONS.md) (DWH justification, ambiguous cases resolution, and idempotency guarantees).
-2. **Interactive Diagram on dbdiagram.io:** [Public Cloud Visualization](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467) | [DBML Source File](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/diagrama_modelo_datos.dbml).
-3. **Exploratory Data Analysis (EDA):** [`docs/EXPLORACION_DATOS.md`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/EXPLORACION_DATOS.md).
-4. **Architecture Decision Records (14 ADRs):** [`docs/adr/`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/docs/adr/README.md).
-5. **Business SQL Queries:** [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql).
-6. **Interactive Analytical Notebook:** [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb).
-7. **Data Warehouse DDL Schema:** [`dwh_init/01_init_dwh.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/dwh_init/01_init_dwh.sql).
+1. **Consolidated Technical Decisions Document:** [`DECISIONS.md`](DECISIONS.md) (DWH justification, ambiguous cases resolution, and idempotency guarantees).
+2. **Interactive Diagram on dbdiagram.io:** [Public Cloud Visualization](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467) | [DBML Source File](docs/diagrama_modelo_datos.dbml).
+3. **Exploratory Data Analysis (EDA):** [`docs/EXPLORACION_DATOS.md`](docs/EXPLORACION_DATOS.md).
+4. **Architecture Decision Records (14 ADRs):** [`docs/adr/`](docs/adr/README.md).
+5. **Business SQL Queries:** [`sql/queries_negocio.sql`](sql/queries_negocio.sql).
+6. **Interactive Analytical Notebook:** [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb).
+7. **Data Warehouse DDL Schema:** [`dwh_init/01_init_dwh.sql`](dwh_init/01_init_dwh.sql).
 
 ---
 
@@ -422,5 +422,5 @@ As required by the official evaluation rubric (20/20 pts in documentation and te
 2. **FastAPI Microservice:** Testing `/health` and `/products/{code}` endpoints on `http://localhost:8000/docs`.
 3. **Apache Airflow:** UI on `http://localhost:8080`, validation of `postgres_dwh_conn` and operational variables (`FRANKFURTER_API_URL`, `RAW_DATA_PATH`, etc.).
 4. **DAG Execution & Monitoring:** Successful execution of DAG `datamart_etl_daily_pipeline` across all 4 tasks in green (`success`).
-5. **PostgreSQL Data Warehouse:** Row count validation on port `5433`, execution of [`sql/queries_negocio.sql`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/sql/queries_negocio.sql), and interactive results in [`notebooks/consultas_negocio.ipynb`](file:///c:/Users/Coder/Desktop/JayzirTech/data-analytics-performance-test/notebooks/consultas_negocio.ipynb).
+5. **PostgreSQL Data Warehouse:** Row count validation on port `5433`, execution of [`sql/queries_negocio.sql`](sql/queries_negocio.sql), and interactive results in [`notebooks/consultas_negocio.ipynb`](notebooks/consultas_negocio.ipynb).
 6. **Data Modeling:** Interactive Star Schema walkthrough on [dbdiagram.io](https://dbdiagram.io/d/DataMart-S-A-S-—-Data-Warehouse-and-Analytics-Data-Model-6ae0c592ed134e407e204467).
