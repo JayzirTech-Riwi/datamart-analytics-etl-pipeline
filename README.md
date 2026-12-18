@@ -2,7 +2,7 @@
 **Performance Test:** End-to-End ETL Pipeline with Apache Airflow, FastAPI & PostgreSQL Data Warehouse  
 **Author:** Jayzir Martínez | DataMart Analytics Team  
 **Cohort:** Riwi Cohort 5 | October 2026  
-**Official Repository:** [`https://github.com/JayzirTech/datamart-analytics-etl-pipeline.git`](https://github.com/JayzirTech/datamart-analytics-etl-pipeline.git)
+**Official Repository:** [`https://github.com/JayzirTech-Riwi/datamart-analytics-etl-pipeline.git`](https://github.com/JayzirTech-Riwi/datamart-analytics-etl-pipeline.git)
 
 > 🌐 **Language / Idioma:** **English** | [Español](README.es.md)
 
@@ -204,7 +204,7 @@ The environment features **Zero-Manual Intervention**: when launching containers
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/JayzirTech/datamart-analytics-etl-pipeline.git
+git clone https://github.com/JayzirTech-Riwi/datamart-analytics-etl-pipeline.git
 cd datamart-analytics-etl-pipeline
 ```
 
